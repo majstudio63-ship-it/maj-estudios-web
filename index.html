@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAJ Estudios — Desarrollo de Videojuegos</title>
+  <meta name="description" content="MAJ Estudios: estudio independiente de videojuegos en México. Crea tu Cuenta MAJ, explora nuestros juegos y apoya el proyecto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <div class="cloud-canvas" aria-hidden="true">
+    <div class="cloud-layer cloud-1"></div>
+    <div class="cloud-layer cloud-2"></div>
+    <div class="cloud-layer cloud-3"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="MAJ Estudios Inicio">
+        <span class="brand-mark">MAJ</span>
+        <span class="brand-text">Estudios</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link active" aria-current="page">Inicio</a>
+        <a href="juegos.html" class="nav-link">Juegos</a>
+        <a href="peticiones.html" class="nav-link">Peticiones</a>
+        <a href="donaciones.html" class="nav-link">Apoyar</a>
+      </nav>
+
+      <a href="https://chill-bets-casino.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Entrar con Cuenta MAJ</a>
+    </div>
+  </header>
+
+  <main class="page-transition">
+    <!-- PORTADA / HERO -->
+    <section class="hero section-space">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Estudio Independiente · México</p>
+          <h1>Creamos mundos interactivos pensados para jugar entre amigos.</h1>
+          <p class="hero-lead">
+            En <strong>MAJ Estudios</strong> diseñamos videojuegos sociales y simuladores 3D con identidad propia.
+            Conéctate hoy a <strong>Bets &amp; Friends</strong> y muy pronto a <strong>Bata Blanca</strong>.
+          </p>
+
+          <div class="hero-actions account-cta-group">
+            <a href="https://chill-bets-casino.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-lg">Crear Cuenta MAJ</a>
+            <a href="https://chill-bets-casino.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">Entrar con Cuenta MAJ</a>
+          </div>
+          <p class="account-caption">
+            Una sola cuenta para todos los juegos de MAJ Estudios. Se crea e inicia directo en nuestro servidor oficial (pide usuario, correo, contraseña, tener 18 años o más y aceptar Términos y Aviso de privacidad).
+          </p>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-value">1</span>
+              <span class="metric-label">Cuenta MAJ para todos los juegos</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">3D</span>
+              <span class="metric-label">Web · computadora y celular</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">100%</span>
+              <span class="metric-label">Desarrollo independiente</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal delay-1">
+          <a href="juego.html?id=bets-and-friends" class="featured-preview" aria-label="Abrir página de Bets & Friends">
+            <div class="preview-art preview-art-casino">
+              <img src="assets/bets-lobby.webp" alt="Vista 3D del salón de Bets & Friends" class="preview-photo" />
+              <div class="preview-cloud-sheen"></div>
+              <div class="preview-badge">Solo mayores de 18</div>
+              <div class="preview-emblem">
+                <span class="emblem-top">BETS &amp; FRIENDS</span>
+                <span class="emblem-sub">CHILL PALACE · 3D</span>
+              </div>
+            </div>
+            <div class="preview-meta">
+              <div>
+                <h3>Bets &amp; Friends</h3>
+                <p>Casino entre amigos con fichas virtuales · Web · computadora y celular</p>
+              </div>
+              <span class="arrow-pill" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="section-divider-mist" aria-hidden="true"></div>
+    </section>
+
+    <!-- RESUMEN DE JUEGOS Y ESPACIOS DEL ESTUDIO -->
+    <section class="section-space hub-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Nuestros juegos</p>
+            <h2>Explora los juegos de MAJ Estudios</h2>
+          </div>
+          <p class="section-desc">
+            Juega hoy con tu Cuenta MAJ o conoce los próximos títulos y espacios del estudio.
+          </p>
+        </div>
+
+        <div class="games-grid home-games-grid" id="homeGamesGrid"></div>
+
+        <div class="hub-grid">
+          <a href="juegos.html" class="hub-card reveal">
+            <span class="hub-index">01</span>
+            <h3>Catálogo completo</h3>
+            <p>Ve todos nuestros juegos, sus capturas, descripciones, reseñas y enlaces oficiales.</p>
+            <span class="hub-link">Ir a Juegos →</span>
+          </a>
+
+          <a href="peticiones.html" class="hub-card reveal delay-1">
+            <span class="hub-index">02</span>
+            <h3>Peticiones e ideas</h3>
+            <p>Envía tus sugerencias de funciones, personajes o nuevos juegos directo a nuestro equipo.</p>
+            <span class="hub-link">Ir a Peticiones →</span>
+          </a>
+
+          <a href="donaciones.html" class="hub-card reveal delay-1">
+            <span class="hub-index">03</span>
+            <h3>Apoya a MAJ Estudios</h3>
+            <p>Respalda de forma totalmente voluntaria el crecimiento y los servidores del estudio.</p>
+            <span class="hub-link">Ir a Apoyar →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">MAJ</span>
+        <div>
+          <strong>MAJ Estudios</strong>
+          <p>Estudio independiente de videojuegos · México</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="juegos.html">Juegos</a>
+        <a href="peticiones.html">Peticiones</a>
+        <a href="donaciones.html">Apoyar</a>
+      </div>
+      <p class="footer-copy">© 2026 MAJ Estudios. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

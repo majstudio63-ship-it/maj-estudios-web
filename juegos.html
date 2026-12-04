@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestros juegos — MAJ Estudios</title>
+  <meta name="description" content="Catálogo oficial de videojuegos de MAJ Estudios. Crea tu Cuenta MAJ, juega Bets & Friends y conoce Bata Blanca." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="games">
+  <div class="cloud-canvas" aria-hidden="true">
+    <div class="cloud-layer cloud-1"></div>
+    <div class="cloud-layer cloud-2"></div>
+    <div class="cloud-layer cloud-3"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="MAJ Estudios Inicio">
+        <span class="brand-mark">MAJ</span>
+        <span class="brand-text">Estudios</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="juegos.html" class="nav-link active" aria-current="page">Juegos</a>
+        <a href="peticiones.html" class="nav-link">Peticiones</a>
+        <a href="donaciones.html" class="nav-link">Apoyar</a>
+      </nav>
+
+      <a href="https://chill-bets-casino.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Entrar con Cuenta MAJ</a>
+    </div>
+  </header>
+
+  <main class="page-transition">
+    <section class="page-banner">
+      <div class="container reveal">
+        <nav class="breadcrumb" aria-label="Ruta actual">
+          <a href="index.html">Inicio</a>
+          <span>/</span>
+          <span>Juegos</span>
+        </nav>
+        <p class="eyebrow">Catálogo Oficial</p>
+        <h1>Nuestros juegos</h1>
+        <p class="hero-lead">
+          Explora los juegos de MAJ Estudios, entra a ver su galería de fotos y consulta las reseñas con tu Cuenta MAJ.
+        </p>
+
+        <div class="hero-actions account-cta-group">
+          <a href="https://chill-bets-casino.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-lg">Crear Cuenta MAJ</a>
+          <a href="https://chill-bets-casino.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">Entrar con Cuenta MAJ</a>
+        </div>
+        <p class="account-caption">Una sola cuenta para todos los juegos de MAJ Estudios.</p>
+      </div>
+    </section>
+
+    <section class="section-space games-section">
+      <div class="container">
+        <div class="filter-bar reveal" role="tablist" aria-label="Filtrar juegos">
+          <button type="button" class="filter-chip active" data-filter="all">Todos</button>
+          <button type="button" class="filter-chip" data-filter="disponible">Disponibles</button>
+          <button type="button" class="filter-chip" data-filter="desarrollo">En desarrollo</button>
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+          <!-- Renderizado dinámicamente desde app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">MAJ</span>
+        <div>
+          <strong>MAJ Estudios</strong>
+          <p>Estudio independiente de videojuegos · México</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="juegos.html">Juegos</a>
+        <a href="peticiones.html">Peticiones</a>
+        <a href="donaciones.html">Apoyar</a>
+      </div>
+      <p class="footer-copy">© 2026 MAJ Estudios. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
