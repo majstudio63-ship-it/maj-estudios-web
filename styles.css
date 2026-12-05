@@ -1660,3 +1660,52 @@ body.page-leaving .page-transition {
 }
 
 [hidden] { display: none !important; }
+
+/* ---------------- Videos del juego ---------------- */
+.detail-videos {
+  padding: 10px 32px 22px;
+}
+
+.detail-videos h2 {
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.video-card {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #14171f;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-cloud);
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0b0d12;
+}
+
+.video-card figcaption {
+  padding: 10px 14px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 720px) {
+  .detail-videos {
+    padding: 8px 16px 18px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+}

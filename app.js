@@ -70,6 +70,16 @@ const GAMES = [
     actions: [
       { label: 'Jugar', href: MAJ_ACCOUNT_URL, primary: true, external: true },
     ],
+    // Videos promocionales (grabados del juego real, música original de MAJ Estudios).
+    videos: [
+      { file: '01-bets-and-friends-salon', title: 'El salón Chill Palace' },
+      { file: '02-bets-and-friends-blackjack', title: 'Blackjack' },
+      { file: '03-bets-and-friends-ruleta', title: 'Ruleta 0 y 00' },
+      { file: '04-bets-and-friends-poker', title: "Póker Texas Hold'em" },
+      { file: '05-bets-and-friends-maquinitas', title: 'Maquinitas' },
+      { file: '06-bets-and-friends-bar-shamma', title: 'Bar Shamma' },
+      { file: '07-bets-and-friends-personajes', title: 'Personajes y mascotas' },
+    ],
   },
   {
     id: 'bata-blanca',
@@ -269,6 +279,26 @@ function initGameDetailPage() {
     const btn = e.target.closest('[data-photo-idx]');
     if (btn) setPhoto(Number(btn.dataset.photoIdx));
   });
+
+  const videosWrap = document.getElementById('gameVideos');
+  if (videosWrap && game.videos && game.videos.length) {
+    videosWrap.hidden = false;
+    document.getElementById('gameVideosGrid').innerHTML = game.videos
+      .map(
+        (v) => `
+        <figure class="video-card">
+          <video controls playsinline preload="none" poster="assets/videos/${v.file}.jpg">
+            <source src="assets/videos/${v.file}.mp4" type="video/mp4" />
+          </video>
+          <figcaption>${escapeHtml(v.title)}</figcaption>
+        </figure>`
+      )
+      .join('');
+    // Solo un video suena a la vez.
+    videosWrap.addEventListener('play', (e) => {
+      videosWrap.querySelectorAll('video').forEach((v) => { if (v !== e.target) v.pause(); });
+    }, true);
+  }
 
   const actionsWrap = document.getElementById('gameActions');
   const actionNotice = document.getElementById('gameActionNotice');
