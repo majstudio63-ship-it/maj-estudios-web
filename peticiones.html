@@ -1,111 +1,68 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-sala="ideas">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peticiones — MAJ Estudios</title>
-  <meta name="description" content="Envía tus ideas y sugerencias para los juegos de MAJ Estudios." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ideas — MAJ Estudios</title>
+  <meta name="description" content="Envía tus ideas y sugerencias a MAJ Estudios." />
+  <link rel="canonical" href="https://majstudio63-ship-it.github.io/maj-estudios-web/peticiones.html" />
+  <meta property="og:title" content="Ideas — MAJ Estudios" />
+  <meta property="og:description" content="Envía tus ideas y sugerencias a MAJ Estudios." />
+  <meta property="og:url" content="https://majstudio63-ship-it.github.io/maj-estudios-web/peticiones.html" />
+  <meta property="og:image" content="https://majstudio63-ship-it.github.io/maj-estudios-web/assets/arte/compartir.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0E121B" />
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" href="assets/arte/ideas.avif" type="image/avif" fetchpriority="high" />
+  <script src="app.js" defer></script>
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*","relative_to":"document"},"eagerness":"moderate"}]}</script>
+  <noscript><style>.cubo path{animation:none}</style></noscript>
 </head>
 <body data-page="requests">
-  <div class="cloud-canvas" aria-hidden="true">
-    <div class="cloud-layer cloud-1"></div>
-    <div class="cloud-layer cloud-2"></div>
-    <div class="cloud-layer cloud-3"></div>
-    <div class="grain-overlay"></div>
-  </div>
-
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="MAJ Estudios Inicio">
-        <span class="brand-mark">MAJ</span>
-        <span class="brand-text">Estudios</span>
-      </a>
-
-      <nav class="main-nav" aria-label="Navegación principal">
-        <a href="index.html" class="nav-link">Inicio</a>
-        <a href="juegos.html" class="nav-link">Juegos</a>
-        <a href="peticiones.html" class="nav-link active" aria-current="page">Peticiones</a>
-        <a href="donaciones.html" class="nav-link">Apoyar</a>
-      </nav>
-
-      <a href="https://chill-bets-casino.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Entrar con Cuenta MAJ</a>
-    </div>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabeza">
+    <a class="marca" href="index.html" aria-label="MAJ Estudios, inicio"><img src="assets/logo/maj-largo.svg" alt="" width="52" height="52" /></a>
+    <nav aria-label="Principal"><a href="juegos.html">Juegos</a><a href="casino.html">Bets &amp; Friends</a><a href="personajes.html">Personajes</a><a href="bata-blanca.html">Bata Blanca</a><a href="peticiones.html" aria-current=page>Ideas</a><a href="donaciones.html">Apoyar</a></nav>
+    <button type="button" class="sonido" aria-pressed="false"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sonido-texto">Música</span></button>
+    <a class="boton boton-claro boton-chico" href="https://chill-bets-casino.onrender.com/" target="_blank" rel="noopener noreferrer"><span>Entrar<span class="largo"> con Cuenta MAJ</span></span></a>
   </header>
+  <main id="contenido">
 
-  <main class="page-transition">
-    <section class="page-banner">
-      <div class="container reveal">
-        <nav class="breadcrumb" aria-label="Ruta actual">
-          <a href="index.html">Inicio</a>
-          <span>/</span>
-          <span>Peticiones</span>
-        </nav>
-        <p class="eyebrow">Voz de los Jugadores</p>
-        <h1>Peticiones y sugerencias</h1>
-        <p class="hero-lead">
-          ¿Tienes una idea para un nuevo modo de juego, un personaje o una mejora en Bets &amp; Friends o Bata Blanca?
-          Compártela directo con nuestro equipo.
-        </p>
-      </div>
-    </section>
-
-    <section class="section-space requests-section">
-      <div class="container">
-        <div class="simple-action-card reveal">
-          <div class="simple-action-copy">
-            <h2>Cuéntanos qué te gustaría ver</h2>
-            <p>
-              Por ahora recibimos todas tus ideas por correo electrónico para leerlas con calma. Más adelante esta sección se conectará directo a tu Cuenta MAJ.
-            </p>
-            <ul class="clean-list">
-              <li>Ideas de nuevos juegos, modos o reglas</li>
-              <li>Sugerencias de personajes, mascotas o estilos visuales</li>
-              <li>Mejoras de comodidad para celular o computadora</li>
-            </ul>
-          </div>
-
-          <div class="simple-action-box">
-            <p class="box-label">Buzón de ideas de MAJ Estudios</p>
-            <p class="box-desc">Al tocar el botón se abrirá tu aplicación de correo lista para escribirnos.</p>
-            <a
-              href="mailto:majstudio63@gmail.com?subject=Idea%20para%20MAJ%20Estudios"
-              id="sendIdeaBtn"
-              class="btn btn-dark btn-lg btn-full"
-            >
-              Enviar una idea
-            </a>
-            <p class="account-caption">
-              Más adelante podrás enviar y seguir tus peticiones desde tu Cuenta MAJ.
-            </p>
-          </div>
+    <section class="buzon">
+      <img class="fondo" src="assets/arte/ideas.avif" alt="" />
+      <div class="buzon-texto">
+        <h1>Lanza tu idea</h1>
+        <p>Arrastra y lanza las notas. Toca una para empezar tu idea con ella.</p>
+        <div class="tablero">
+          <button type="button" class="nota" data-inicio="Un modo nuevo: ">¿Un modo nuevo?</button>
+          <button type="button" class="nota" data-inicio="Una mascota: ">¿Una mascota?</button>
+          <button type="button" class="nota" data-inicio="Un juego que me encantaría: ">¿Un juego que te encantaría?</button>
+          <button type="button" class="nota" data-inicio="Algo que mejorar: ">¿Algo que mejorar?</button>
         </div>
       </div>
+      <form class="hoja" id="formIdea">
+        <label for="textoIdea">Tu idea</label>
+        <textarea id="textoIdea" rows="7" maxlength="1200" placeholder="Me gustaría que…"></textarea>
+        <button type="submit" class="boton boton-oscuro">Lanzar idea</button>
+        <p class="aviso" id="avisoIdea" role="status"></p>
+        <p class="chico">Las ideas llegan por correo: al lanzar se abre tu aplicación de correo con el mensaje listo y tú decides si lo envías. ¿No se abre? Escribe a <a href="mailto:majstudio63@gmail.com">majstudio63@gmail.com</a>.</p>
+      </form>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark">MAJ</span>
-        <div>
-          <strong>MAJ Estudios</strong>
-          <p>Estudio independiente de videojuegos · México</p>
-        </div>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">Inicio</a>
-        <a href="juegos.html">Juegos</a>
-        <a href="peticiones.html">Peticiones</a>
-        <a href="donaciones.html">Apoyar</a>
-      </div>
-      <p class="footer-copy">© 2026 MAJ Estudios. Todos los derechos reservados.</p>
-    </div>
+  <a class="siguiente" href="donaciones.html">
+    <img src="assets/arte/taller.avif" alt="" loading="lazy" />
+    <span>Siguiente sala</span>
+    <strong>Apoya al estudio</strong>
+  </a>
+  <footer class="pie">
+    <a href="index.html" aria-label="Inicio"><img src="assets/logo/maj-corto.svg" alt="MAJ Estudios" width="90" height="114" loading="lazy" /></a>
+    <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="juegos.html">Juegos</a><a href="casino.html">Bets &amp; Friends</a><a href="personajes.html">Personajes</a><a href="bata-blanca.html">Bata Blanca</a><a href="peticiones.html" aria-current=page>Ideas</a><a href="donaciones.html">Apoyar</a><a href="cuenta.html">Cuenta MAJ</a></nav>
+    <p>Estudio independiente de videojuegos · México</p>
+    <p>© 2026 MAJ Estudios. Todos los derechos reservados.</p>
   </footer>
-
-  <script src="app.js"></script>
+  <audio id="ambiente" src="assets/audio/ambiente.m4a" loop preload="none"></audio>
 </body>
 </html>

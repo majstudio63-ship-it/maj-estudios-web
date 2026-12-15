@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" data-sala="bata">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bata Blanca — MAJ Estudios</title>
+  <meta name="description" content="Bata Blanca, simulador en desarrollo de MAJ Estudios. Muy pronto con tu misma Cuenta MAJ." />
+  <link rel="canonical" href="https://majstudio63-ship-it.github.io/maj-estudios-web/bata-blanca.html" />
+  <meta property="og:title" content="Bata Blanca — MAJ Estudios" />
+  <meta property="og:description" content="Bata Blanca, simulador en desarrollo de MAJ Estudios. Muy pronto con tu misma Cuenta MAJ." />
+  <meta property="og:url" content="https://majstudio63-ship-it.github.io/maj-estudios-web/bata-blanca.html" />
+  <meta property="og:image" content="https://majstudio63-ship-it.github.io/maj-estudios-web/assets/arte/compartir.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0E121B" />
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" href="assets/arte/bata.avif" type="image/avif" fetchpriority="high" />
+  <script src="app.js" defer></script>
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*","relative_to":"document"},"eagerness":"moderate"}]}</script>
+  <noscript><style>.cubo path{animation:none}</style></noscript>
+</head>
+<body data-page="bata">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabeza">
+    <a class="marca" href="index.html" aria-label="MAJ Estudios, inicio"><img src="assets/logo/maj-largo.svg" alt="" width="52" height="52" /></a>
+    <nav aria-label="Principal"><a href="juegos.html">Juegos</a><a href="casino.html">Bets &amp; Friends</a><a href="personajes.html">Personajes</a><a href="bata-blanca.html" aria-current=page>Bata Blanca</a><a href="peticiones.html">Ideas</a><a href="donaciones.html">Apoyar</a></nav>
+    <button type="button" class="sonido" aria-pressed="false"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sonido-texto">Música</span></button>
+    <a class="boton boton-claro boton-chico" href="https://chill-bets-casino.onrender.com/" target="_blank" rel="noopener noreferrer"><span>Entrar<span class="largo"> con Cuenta MAJ</span></span></a>
+  </header>
+  <main id="contenido">
+
+    <section class="bata recorrido" aria-labelledby="t-bata">
+      <div class="fijo">
+        <svg class="pulso" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0,100 L320,100 L350,100 L370,40 L395,170 L420,20 L445,140 L465,100 L620,100 L640,80 L660,120 L680,100 L1000,100"/></svg>
+        <div class="bata-texto">
+          <p class="estado">En desarrollo</p>
+          <h1 id="t-bata">Bata Blanca</h1>
+          <p>Simulador en desarrollo de MAJ Estudios. Pronto más detalles y conexión con tu misma Cuenta MAJ.</p>
+          <a class="boton boton-linea" href="peticiones.html?game=Bata%20Blanca">Enviar una idea para Bata Blanca</a>
+        </div>
+        <figure class="lente luz-cursor" tabindex="0">
+          <img src="assets/arte/bata.avif" alt="Arte conceptual de Bata Blanca: un pasillo de clínica con una bata flotando" />
+          <figcaption>Pasa el cursor o el dedo para revelar · Arte conceptual</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <a class="siguiente" href="peticiones.html">
+    <img src="assets/arte/ideas.avif" alt="" loading="lazy" />
+    <span>Siguiente sala</span>
+    <strong>Lanza una idea</strong>
+  </a>
+  <footer class="pie">
+    <a href="index.html" aria-label="Inicio"><img src="assets/logo/maj-corto.svg" alt="MAJ Estudios" width="90" height="114" loading="lazy" /></a>
+    <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="juegos.html">Juegos</a><a href="casino.html">Bets &amp; Friends</a><a href="personajes.html">Personajes</a><a href="bata-blanca.html" aria-current=page>Bata Blanca</a><a href="peticiones.html">Ideas</a><a href="donaciones.html">Apoyar</a><a href="cuenta.html">Cuenta MAJ</a></nav>
+    <p>Estudio independiente de videojuegos · México</p>
+    <p>© 2026 MAJ Estudios. Todos los derechos reservados.</p>
+  </footer>
+  <audio id="ambiente" src="assets/audio/ambiente.m4a" loop preload="none"></audio>
+</body>
+</html>

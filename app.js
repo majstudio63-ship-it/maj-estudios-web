@@ -1,349 +1,246 @@
-// Enlace oficial donde vive la Cuenta MAJ Estudios (Bets & Friends).
-const MAJ_ACCOUNT_URL = 'https://chill-bets-casino.onrender.com/';
-
-// Contacto público de MAJ Estudios (el mismo de los textos legales del casino) y enlace de donación:
-const CORREO_DE_CONTACTO = 'majstudio63@gmail.com';
-// Cuando Matteo tenga su enlace (PayPal, Ko-fi, Mercado Pago...), ponlo aquí y el botón Donar aparece solo.
+// Cuando Matteo tenga su enlace de donación (PayPal, Ko-fi, Mercado Pago...), ponlo aquí y el botón Donar aparece solo.
 const ENLACE_DE_DONACION = '';
+// Contacto público de MAJ Estudios (el mismo de los textos legales del casino).
+const CORREO_DE_CONTACTO = 'majstudio63@gmail.com';
 
-const conceptArtSvg = (title, subtitle, kind) => {
-  let shapes = '';
-  if (kind === 'horizon') {
-    shapes = `
-      <circle cx="560" cy="190" r="110" fill="rgba(255,255,255,0.12)" />
-      <path d="M0 330 Q 180 245 360 315 T 760 285 L 760 440 L 0 440 Z" fill="rgba(255,255,255,0.12)" />
-      <path d="M0 370 Q 220 295 430 355 T 760 340 L 760 440 L 0 440 Z" fill="rgba(255,255,255,0.18)" />
-    `;
-  } else if (kind === 'bata') {
-    shapes = `
-      <rect x="275" y="96" width="210" height="220" rx="22" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.34)" stroke-width="2" />
-      <path d="M342 96 L380 158 L418 96" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="2.5" />
-      <path d="M180 210 L290 210 L315 170 L345 245 L380 145 L412 230 L435 210 L580 210" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-    `;
-  } else {
-    shapes = `
-      <rect x="230" y="120" width="130" height="190" rx="18" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.38)" stroke-width="2" transform="rotate(-10 295 215)" />
-      <rect x="360" y="110" width="130" height="190" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.55)" stroke-width="2" transform="rotate(8 425 205)" />
-      <circle cx="305" cy="180" r="14" fill="rgba(255,255,255,0.65)" />
-      <circle cx="435" cy="235" r="14" fill="rgba(255,255,255,0.8)" />
-    `;
-  }
+const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  return `
-    <svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${title}">
-      <defs>
-        <linearGradient id="bg-${kind}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#111318" />
-          <stop offset="55%" stop-color="#252a34" />
-          <stop offset="100%" stop-color="#3c424f" />
-        </linearGradient>
-      </defs>
-      <rect width="760" height="440" fill="url(#bg-${kind})" />
-      ${shapes}
-      <text x="44" y="72" fill="rgba(255,255,255,0.58)" font-family="Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="3">MAJ ESTUDIOS · ARTE CONCEPTUAL</text>
-      <text x="44" y="370" fill="#ffffff" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="34" font-weight="800">${title}</text>
-      <text x="44" y="400" fill="rgba(255,255,255,0.74)" font-family="Inter, sans-serif" font-size="16" font-weight="500">${subtitle}</text>
-    </svg>
-  `;
-};
-
-const GAMES = [
-  {
-    id: 'bets-and-friends',
-    title: 'Bets & Friends',
-    category: 'disponible',
-    statusLabel: 'Disponible',
-    platforms: 'Web · computadora y celular',
-    subtitle: 'Casino entre amigos con fichas virtuales · Web · computadora y celular',
-    shortDesc: 'Casino entre amigos con fichas virtuales',
-    audienceNote: 'Solo mayores de 18',
-    canPlay: true,
-    playUrl: MAJ_ACCOUNT_URL,
-    description:
-      'Bets & Friends es la experiencia principal de MAJ Estudios: un casino social 3D para jugar entre amigos usando únicamente fichas virtuales sin valor real. Personaliza entre 21 personajes, adopta una de las 29 mascotas 3D, visita el bar Shamma y juega Blackjack, Ruleta, Póker o Slots desde el navegador de tu computadora o tu celular.',
-    highlights: ['Solo mayores de 18', 'Fichas virtuales sin valor real', '21 personajes y 29 mascotas 3D', 'Web · computadora y celular'],
-    photos: [
-      { kind: 'img', src: 'assets/bets-lobby.webp', caption: 'Salón 3D principal y mesas iluminadas' },
-      { kind: 'img', src: 'assets/bets-mobile.webp', caption: 'Vista vertical adaptada para celular' },
-      { kind: 'img', src: 'assets/bets-icon.png', caption: 'Emblema oficial de Bets & Friends' },
-    ],
-    actions: [
-      { label: 'Jugar', href: MAJ_ACCOUNT_URL, primary: true, external: true },
-    ],
-    // Videos promocionales (grabados del juego real, música original de MAJ Estudios).
-    videos: [
-      { file: '01-bets-and-friends-salon', title: 'El salón Chill Palace' },
-      { file: '02-bets-and-friends-blackjack', title: 'Blackjack' },
-      { file: '03-bets-and-friends-ruleta', title: 'Ruleta 0 y 00' },
-      { file: '04-bets-and-friends-poker', title: "Póker Texas Hold'em" },
-      { file: '05-bets-and-friends-maquinitas', title: 'Maquinitas' },
-      { file: '06-bets-and-friends-bar-shamma', title: 'Bar Shamma' },
-      { file: '07-bets-and-friends-personajes', title: 'Personajes y mascotas' },
-    ],
-  },
-  {
-    id: 'bata-blanca',
-    title: 'Bata Blanca',
-    category: 'desarrollo',
-    statusLabel: 'En desarrollo',
-    platforms: 'Simulador · Muy pronto con tu Cuenta MAJ',
-    subtitle: 'Simulador · Muy pronto con tu misma Cuenta MAJ',
-    // PARA CAMBIAR LA DESCRIPCIÓN DESPUÉS: edita `shortDesc` y `description` justo aquí abajo.
-    shortDesc: 'Simulador',
-    audienceNote: 'Muy pronto con tu misma Cuenta MAJ',
-    canPlay: false,
-    description: 'Simulador en desarrollo de MAJ Estudios. Pronto más detalles y conexión con tu misma Cuenta MAJ.',
-    highlights: ['Simulador', 'Muy pronto con tu misma Cuenta MAJ', 'MAJ Estudios'],
-    // PARA CAMBIAR LA IMAGEN DESPUÉS: reemplaza `{ kind: 'svg', ... }` por `{ kind: 'img', src: 'assets/tu-imagen.webp', caption: '...' }`.
-    photos: [
-      {
-        kind: 'svg',
-        svg: conceptArtSvg('Bata Blanca', 'Simulador · Muy pronto con tu Cuenta MAJ', 'bata'),
-        caption: 'Imagen temporal de Bata Blanca (próximamente capturas del juego)',
-      },
-    ],
-    actions: [
-      { label: 'Enviar una idea para Bata Blanca', href: 'peticiones.html?game=Bata%20Blanca', primary: false, external: false },
-    ],
-  },
-];
-
-function escapeHtml(str) {
-  return String(str)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
-
-function buildGameCardHtml(g) {
-  const cover = g.photos[0];
-  const mediaHtml =
-    cover.kind === 'img'
-      ? `<img src="${cover.src}" alt="${escapeHtml(g.title)}" loading="lazy" />`
-      : cover.svg;
-
-  const playAction = g.canPlay
-    ? `<a href="${g.playUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-card">Jugar</a>`
-    : '';
-
-  return `
-    <article class="game-card">
-      <a href="juego.html?id=${encodeURIComponent(g.id)}" class="game-card-media" aria-label="Ver fotos y ficha de ${escapeHtml(g.title)}">
-        ${mediaHtml}
-        <span class="game-status-pill ${g.category === 'desarrollo' ? 'dev' : ''}">${escapeHtml(g.statusLabel)}</span>
-      </a>
-      <div class="game-card-body">
-        <div class="game-card-top">
-          <h3><a href="juego.html?id=${encodeURIComponent(g.id)}">${escapeHtml(g.title)}</a></h3>
-          <span class="rating-tag">${escapeHtml(g.audienceNote)}</span>
-        </div>
-        <p class="game-card-platforms">${escapeHtml(g.platforms)}</p>
-        <p class="game-card-desc">${escapeHtml(g.shortDesc)}</p>
-
-        <div class="game-card-actions">
-          ${playAction}
-          <a href="juego.html?id=${encodeURIComponent(g.id)}" class="btn btn-outline btn-card">Ver fotos y detalle</a>
-        </div>
-
-        <div class="card-reviews-block">
-          <div class="card-reviews-top">
-            <p class="card-reviews-label">Califica y deja tu reseña con tu Cuenta MAJ</p>
-            <a href="${MAJ_ACCOUNT_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm-review">Ver reseñas</a>
-          </div>
-          <div class="reviews-placeholder-box">Pronto verás aquí las reseñas</div>
-        </div>
-      </div>
-    </article>
-  `;
-}
-
-/* ---------------- Comportamiento global (transiciones entre páginas y scroll) ---------------- */
-function initSharedChrome() {
-  const siteHeader = document.getElementById('siteHeader');
-  if (siteHeader) {
-    window.addEventListener(
-      'scroll',
-      () => siteHeader.classList.toggle('scrolled', window.scrollY > 18),
-      { passive: true },
-    );
-  }
-
-  const revealEls = document.querySelectorAll('.reveal');
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('is-visible');
-      });
-    },
-    { threshold: 0.1 },
-  );
-  revealEls.forEach((el) => revealObserver.observe(el));
-
-  // Transición suave al navegar entre páginas internas (.html)
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href]');
-    if (!link) return;
-    if (link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const href = link.getAttribute('href');
-    if (
-      !href ||
-      href.startsWith('http') ||
-      href.startsWith('mailto:') ||
-      href.startsWith('#') ||
-      (ENLACE_DE_DONACION && href === ENLACE_DE_DONACION)
-    ) {
-      return;
-    }
-    e.preventDefault();
-    document.body.classList.add('page-leaving');
-    setTimeout(() => {
-      window.location.href = href;
-    }, 210);
-  });
-
-  window.addEventListener('pageshow', () => {
-    document.body.classList.remove('page-leaving');
-  });
-}
-
-/* ---------------- Página: Inicio (index.html) ---------------- */
-function initHomePage() {
-  const homeGrid = document.getElementById('homeGamesGrid');
-  if (!homeGrid) return;
-  const mainGames = GAMES.filter((g) => g.id === 'bets-and-friends' || g.id === 'bata-blanca');
-  homeGrid.innerHTML = mainGames.map(buildGameCardHtml).join('');
-}
-
-/* ---------------- Página: Catálogo de Juegos (juegos.html) ---------------- */
-function initGamesPage() {
-  const gamesGrid = document.getElementById('gamesGrid');
-  if (!gamesGrid) return;
-  let currentFilter = 'all';
-
-  const render = () => {
-    const items = GAMES.filter((g) => currentFilter === 'all' || g.category === currentFilter);
-    gamesGrid.innerHTML = items.map(buildGameCardHtml).join('');
+/* ---------- Avance de cada sala (0 a 1) en la variable --p ---------- */
+function initRecorrido() {
+  const salas = $$('.recorrido');
+  if (!salas.length) return;
+  let pendiente = false;
+  const medir = () => {
+    pendiente = false;
+    salas.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      const p = total > 0 ? -r.top / total : 1;
+      el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
+    });
   };
+  const pedir = () => {
+    if (!pendiente) {
+      pendiente = true;
+      requestAnimationFrame(medir);
+    }
+  };
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  medir();
+}
 
-  document.querySelectorAll('.filter-chip').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-chip').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.dataset.filter;
-      render();
+/* ---------- Luz que sigue al cursor o al dedo ---------- */
+function initLuz() {
+  $$('.luz-cursor').forEach((el) => {
+    const mover = (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    };
+    el.addEventListener('pointermove', mover);
+    el.addEventListener('pointerdown', mover);
+  });
+}
+
+/* ---------- Música: apagada hasta que la pidan; sigue al cambiar de página ---------- */
+function initSonido() {
+  const boton = $('.sonido');
+  const audio = $('#ambiente');
+  if (!boton || !audio) return;
+  audio.volume = 0.35;
+  const guardar = (clave, valor) => { try { sessionStorage.setItem(clave, valor); } catch {} };
+  const leer = (clave) => { try { return sessionStorage.getItem(clave); } catch { return null; } };
+  const seguir = () => {
+    if (leer('musica') !== '1') return;
+    audio.addEventListener('loadedmetadata', () => { audio.currentTime = Number(leer('segundo')) || 0; }, { once: true });
+    audio.play().catch(() => {}); // si el navegador no deja, el botón queda apagado
+  };
+  boton.addEventListener('click', () => {
+    if (audio.paused) {
+      guardar('musica', '1');
+      audio.play().catch(() => {});
+    } else {
+      guardar('musica', '0');
+      audio.pause();
+    }
+  });
+  audio.addEventListener('play', () => boton.setAttribute('aria-pressed', 'true'));
+  audio.addEventListener('pause', () => boton.setAttribute('aria-pressed', 'false'));
+  window.addEventListener('pagehide', () => {
+    if (audio.currentTime) guardar('segundo', String(audio.currentTime));
+  });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) seguir(); });
+  // El navegador puede preparar la página antes de entrar: la música espera a que se vea.
+  if (document.prerendering) document.addEventListener('prerenderingchange', seguir, { once: true });
+  else seguir();
+}
+
+/* ---------- Visor de videos ---------- */
+function initCartas() {
+  const cartas = $$('.carta');
+  if (!cartas.length) return;
+  const visor = document.createElement('dialog');
+  visor.className = 'visor';
+  visor.innerHTML = '<p></p><video controls playsinline></video><button type="button" class="boton boton-claro">Cerrar</button>';
+  document.body.append(visor);
+  const video = $('video', visor);
+  cartas.forEach((c) =>
+    c.addEventListener('click', () => {
+      $('#ambiente')?.pause();
+      $('p', visor).textContent = c.dataset.titulo;
+      video.src = c.dataset.video;
+      visor.showModal();
+      video.play().catch(() => {});
+    }),
+  );
+  $('button', visor).addEventListener('click', () => visor.close());
+  visor.addEventListener('click', (e) => {
+    if (e.target === visor) visor.close();
+  });
+  visor.addEventListener('close', () => video.pause());
+}
+
+/* ---------- Fotos del juego ---------- */
+function initFotos() {
+  const grande = $('#fotoGrande');
+  if (!grande) return;
+  const botones = $$('.miniaturas button');
+  botones.forEach((b) =>
+    b.addEventListener('click', () => {
+      grande.src = b.dataset.src;
+      grande.alt = b.dataset.texto;
+      $('#fotoTexto').textContent = b.dataset.texto;
+      botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    }),
+  );
+}
+
+/* ---------- Camerino: el personaje bajo el reflector ---------- */
+function initCamerino() {
+  const grande = $('#caraGrande');
+  if (!grande) return;
+  const caras = $$('.ficha-cara');
+  caras.forEach((b) =>
+    b.addEventListener('click', () => {
+      const n = Number(b.dataset.n);
+      grande.src = `assets/personajes/a${n}.webp`;
+      grande.alt = `Personaje ${n + 1}`;
+      $('#caraNumero').textContent = `Personaje ${n + 1} de ${caras.length}`;
+      caras.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      if (!quieto.matches) {
+        grande.animate([{ scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 350, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+      }
+      if (window.matchMedia('(max-width: 860px)').matches) grande.scrollIntoView({ block: 'center' });
+    }),
+  );
+}
+
+/* ---------- Notas: se arrastran, se lanzan y al tocarlas empiezan la idea ---------- */
+function initNotas() {
+  $$('.nota').forEach((nota) => {
+    const s = { x: 0, y: 0, vx: 0, vy: 0, lx: 0, ly: 0, recorrido: 0, raf: 0 };
+    const tablero = nota.parentElement;
+    const pintar = () => {
+      nota.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${s.vx * 0.6}deg)`;
+    };
+    const limitar = () => {
+      const t = tablero.getBoundingClientRect();
+      const n = nota.getBoundingClientRect();
+      if (n.left < t.left) { s.x += t.left - n.left; s.vx = Math.abs(s.vx) * 0.6; }
+      if (n.right > t.right) { s.x -= n.right - t.right; s.vx = -Math.abs(s.vx) * 0.6; }
+      if (n.top < t.top) { s.y += t.top - n.top; s.vy = Math.abs(s.vy) * 0.6; }
+      if (n.bottom > t.bottom) { s.y -= n.bottom - t.bottom; s.vy = -Math.abs(s.vy) * 0.6; }
+    };
+    nota.addEventListener('pointerdown', (e) => {
+      cancelAnimationFrame(s.raf);
+      nota.setPointerCapture(e.pointerId);
+      Object.assign(s, { lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, recorrido: 0 });
+    });
+    nota.addEventListener('pointermove', (e) => {
+      if (!nota.hasPointerCapture(e.pointerId)) return;
+      s.vx = e.clientX - s.lx;
+      s.vy = e.clientY - s.ly;
+      s.recorrido += Math.abs(s.vx) + Math.abs(s.vy);
+      s.x += s.vx;
+      s.y += s.vy;
+      s.lx = e.clientX;
+      s.ly = e.clientY;
+      pintar();
+      limitar();
+      pintar();
+    });
+    const soltar = () => {
+      if (quieto.matches) return;
+      const paso = () => {
+        s.vx *= 0.94;
+        s.vy *= 0.94;
+        s.x += s.vx;
+        s.y += s.vy;
+        pintar();
+        limitar();
+        pintar();
+        if (Math.abs(s.vx) + Math.abs(s.vy) > 0.3) s.raf = requestAnimationFrame(paso);
+      };
+      s.raf = requestAnimationFrame(paso);
+    };
+    nota.addEventListener('pointerup', soltar);
+    nota.addEventListener('pointercancel', soltar);
+    nota.addEventListener('click', () => {
+      const texto = $('#textoIdea');
+      if (!texto || s.recorrido > 8) return; // si la arrastraron, no escribe
+      if (!texto.value.includes(nota.dataset.inicio)) texto.value = `${texto.value ? `${texto.value.trimEnd()}\n` : ''}${nota.dataset.inicio}`;
+      texto.focus();
     });
   });
-
-  render();
 }
 
-/* ---------------- Página: Detalle de Juego (juego.html?id=...) ---------------- */
-function initGameDetailPage() {
-  const params = new URLSearchParams(window.location.search);
-  const gameId = params.get('id') || GAMES[0].id;
-  const game = GAMES.find((g) => g.id === gameId) || GAMES[0];
-
-  document.title = `${game.title} — MAJ Estudios`;
-  document.getElementById('gameBreadcrumbName').textContent = game.title;
-  document.getElementById('gameStatus').textContent = game.statusLabel;
-  document.getElementById('gameTitle').textContent = game.title;
-  document.getElementById('gameSubtitle').textContent = game.subtitle;
-  document.getElementById('gameAudienceNote').textContent = game.audienceNote;
-  document.getElementById('gameDescription').textContent = game.description;
-
-  document.getElementById('gameHighlights').innerHTML = game.highlights
-    .map((h) => `<span class="highlight-chip">${escapeHtml(h)}</span>`)
-    .join('');
-
-  const stage = document.getElementById('gameStage');
-  const thumbs = document.getElementById('gameThumbs');
-
-  const setPhoto = (idx) => {
-    const photo = game.photos[idx] || game.photos[0];
-    const inner = photo.kind === 'img' ? `<img src="${photo.src}" alt="${escapeHtml(photo.caption)}" />` : photo.svg;
-    stage.innerHTML = `${inner}<div class="stage-caption">${escapeHtml(photo.caption)}</div>`;
-    thumbs.querySelectorAll('.thumb-btn').forEach((btn, i) => btn.classList.toggle('active', i === idx));
-  };
-
-  thumbs.innerHTML = game.photos
-    .map((p, idx) => {
-      const thumbInner = p.kind === 'img' ? `<img src="${p.src}" alt="${escapeHtml(p.caption)}" />` : p.svg;
-      return `<button type="button" class="thumb-btn ${idx === 0 ? 'active' : ''}" data-photo-idx="${idx}" aria-label="${escapeHtml(p.caption)}">${thumbInner}</button>`;
-    })
-    .join('');
-
-  setPhoto(0);
-  thumbs.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-photo-idx]');
-    if (btn) setPhoto(Number(btn.dataset.photoIdx));
-  });
-
-  const videosWrap = document.getElementById('gameVideos');
-  if (videosWrap && game.videos && game.videos.length) {
-    videosWrap.hidden = false;
-    document.getElementById('gameVideosGrid').innerHTML = game.videos
-      .map(
-        (v) => `
-        <figure class="video-card">
-          <video controls playsinline preload="none" poster="assets/videos/${v.file}.jpg">
-            <source src="assets/videos/${v.file}.mp4" type="video/mp4" />
-          </video>
-          <figcaption>${escapeHtml(v.title)}</figcaption>
-        </figure>`
-      )
-      .join('');
-    // Solo un video suena a la vez.
-    videosWrap.addEventListener('play', (e) => {
-      videosWrap.querySelectorAll('video').forEach((v) => { if (v !== e.target) v.pause(); });
-    }, true);
-  }
-
-  const actionsWrap = document.getElementById('gameActions');
-  const actionNotice = document.getElementById('gameActionNotice');
-  actionsWrap.innerHTML = game.actions
-    .map((a) => {
-      if (a.href && a.external) {
-        return `<a href="${a.href}" target="_blank" rel="noopener noreferrer" class="btn ${a.primary ? 'btn-dark' : 'btn-outline'}">${escapeHtml(a.label)}</a>`;
-      }
-      if (a.href) {
-        return `<a href="${a.href}" class="btn ${a.primary ? 'btn-dark' : 'btn-outline'}">${escapeHtml(a.label)}</a>`;
-      }
-      return `<button type="button" class="btn ${a.primary ? 'btn-dark' : 'btn-outline'}" data-notice="${escapeHtml(a.notice || '')}">${escapeHtml(a.label)}</button>`;
-    })
-    .join('');
-
-  actionsWrap.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-notice]');
-    if (btn) actionNotice.textContent = btn.dataset.notice;
+/* ---------- La luz del estudio ---------- */
+function initLampara() {
+  $$('.lampara').forEach((boton) => {
+    boton.addEventListener('click', () => {
+      const prendida = boton.closest('.apoyo').classList.toggle('prendida');
+      boton.setAttribute('aria-pressed', String(prendida));
+      boton.setAttribute('aria-label', prendida ? 'Apagar la luz' : 'Encender la luz');
+    });
   });
 }
 
-/* ---------------- Página: Peticiones (peticiones.html) ---------------- */
-function initRequestsPage() {
-  const sendIdeaBtn = document.getElementById('sendIdeaBtn');
-  if (!sendIdeaBtn) return;
-  const game = new URLSearchParams(window.location.search).get('game');
-  const subject = game ? `Idea para ${game} — MAJ Estudios` : 'Idea para MAJ Estudios';
-  sendIdeaBtn.setAttribute('href', `mailto:${CORREO_DE_CONTACTO}?subject=${encodeURIComponent(subject)}`);
+/* ---------- Ideas: la nota se vuelve correo ---------- */
+function initIdeas() {
+  const form = $('#formIdea');
+  if (!form) return;
+  const juego = new URLSearchParams(window.location.search).get('game');
+  const asunto = juego ? `Idea para ${juego} — MAJ Estudios` : 'Idea para MAJ Estudios';
+  const texto = $('#textoIdea');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!texto.value.trim()) {
+      $('#avisoIdea').textContent = 'Escribe tu idea en la nota antes de lanzarla.';
+      texto.focus();
+      return;
+    }
+    window.location.href = `mailto:${CORREO_DE_CONTACTO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(texto.value.trim())}`;
+    form.classList.remove('lanzada');
+    void form.offsetWidth;
+    form.classList.add('lanzada');
+    $('#avisoIdea').textContent = 'Se abrió tu correo con la idea. Envíalo desde ahí para que nos llegue.';
+  });
 }
 
-/* ---------------- Página: Donaciones (donaciones.html) ---------------- */
-function initDonationsPage() {
-  const donateLinkBtn = document.getElementById('donateLinkBtn');
-  if (!donateLinkBtn) return;
-  if (!ENLACE_DE_DONACION) return; // sin enlace: se queda el aviso "abren muy pronto"
-  donateLinkBtn.setAttribute('href', ENLACE_DE_DONACION);
-  donateLinkBtn.hidden = false;
-  document.getElementById('donateSoon')?.remove();
+/* ---------- Donaciones ---------- */
+function initDonaciones() {
+  const boton = $('#donateLinkBtn');
+  if (!boton || !ENLACE_DE_DONACION) return; // sin enlace se queda el aviso "abren muy pronto"
+  boton.href = ENLACE_DE_DONACION;
+  boton.hidden = false;
+  $('#donateSoon')?.remove();
 }
 
-/* ---------------- Arranque según página actual ---------------- */
-initSharedChrome();
-const currentPage = document.body.dataset.page;
-if (currentPage === 'home') initHomePage();
-else if (currentPage === 'games') initGamesPage();
-else if (currentPage === 'game') initGameDetailPage();
-else if (currentPage === 'requests') initRequestsPage();
-else if (currentPage === 'donations') initDonationsPage();
+/* En pantallas angostas el menú se desliza: que se vea en qué página estás. */
+const actual = $('.cabeza nav a[aria-current]');
+if (actual) actual.parentElement.scrollLeft = actual.offsetLeft - actual.parentElement.offsetWidth / 2 + actual.offsetWidth / 2;
+
+[initRecorrido, initLuz, initSonido, initCartas, initFotos, initCamerino, initNotas, initLampara, initIdeas, initDonaciones].forEach((f) => f());
