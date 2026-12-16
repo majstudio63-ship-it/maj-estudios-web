@@ -223,9 +223,8 @@ h2 { font-size: clamp(1.7rem, 4vw, 3.2rem); font-weight: 600; }
 .s-casino { grid-column: span 7; grid-row: span 2; }
 .s-casino strong { color: var(--oro); font-size: clamp(2rem, 4vw, 3.4rem); }
 .s-gente { grid-column: span 5; background: radial-gradient(circle at 50% 20%, #17503b, var(--tapete)); }
-.s-bata { grid-column: span 5; }
-.s-bata strong { color: var(--clinico); }
-.s-bata:hover > img { filter: brightness(1) hue-rotate(20deg); }
+.s-ideas { grid-column: span 5; }
+.s-apoyo, .s-cuenta { grid-column: span 6; }
 .s-ideas:hover > img { rotate: 4deg; scale: 1.2; }
 .s-apoyo > img { filter: brightness(.25) saturate(.4); }
 .caras { position: absolute; inset: 1.2rem 1rem auto; display: flex; justify-content: center; }
