@@ -80,7 +80,7 @@ function initSonido() {
 
 /* ---------- Visor de videos ---------- */
 function initCartas() {
-  const cartas = $$('.carta');
+  const cartas = $$('.carta[data-video]');
   if (!cartas.length) return;
   const visor = document.createElement('dialog');
   visor.className = 'visor';
